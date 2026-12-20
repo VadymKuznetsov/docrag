@@ -1,0 +1,20 @@
+# Orchestration / vector store (LangChain + Chroma)
+langchain-core==1.9.5
+langchain-chroma==1.2.0
+langchain-text-splitters==1.2.0
+chromadb==1.5.9
+tokenizers==0.21.4      # chromadb's local MiniLM embedder breaks with tokenizers>=0.22
+rank-bm25==0.2.2
+# LLM
+anthropic==2.23.0
+pydantic==2.14.4
+# PDFs, images
+pymupdf==2.3
+pytesseract==0.3.13     # optional: offline OCR fallback, needs the tesseract binary
+pillow==13.0.0
+# Analytics and UI
+pandas==3.1.2
+plotly==7.2.0
+networkx==3.7
+matplotlib==3.11.2
+streamlit==1.68.0

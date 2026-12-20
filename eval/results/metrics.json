@@ -1,0 +1,108 @@
+{
+ "llm_mode": "claude+offline",
+ "model": "claude-opus-5-5",
+ "eval_items": 34,
+ "k": 5,
+ "retrieval": {
+  "dense": {
+   "hit": 0.2222,
+   "precision": 0.0444,
+   "recall": 0.179,
+   "mrr": 0.1216
+  },
+  "bm25": {
+   "hit": 0.6667,
+   "precision": 0.1704,
+   "recall": 0.6543,
+   "mrr": 0.6019
+  },
+  "hybrid": {
+   "hit": 0.5926,
+   "precision": 0.1333,
+   "recall": 0.5494,
+   "mrr": 0.3512
+  },
+  "hybrid_sq": {
+   "hit": 1.0,
+   "precision": 0.2148,
+   "recall": 0.858,
+   "mrr": 1.0
+  }
+ },
+ "generation": {
+  "offline": {
+   "answer_correctness (answerable)": 0.8519,
+   "refusal_accuracy (all)": 0.9412,
+   "declines_when_it_should": 0.7143,
+   "citation_accuracy": 1.0,
+   "number_groundedness": 1.0,
+   "mean_latency_s": 0.0215
+  },
+  "claude": {
+   "answer_correctness (answerable)": 1.0,
+   "refusal_accuracy (all)": 1.0,
+   "declines_when_it_should": 1.0,
+   "citation_accuracy": 1.0,
+   "number_groundedness": 1.0,
+   "mean_latency_s": 1.2062,
+   "groundedness_pass_rate (judge)": 1.0,
+   "groundedness_score_1to5 (judge)": 5.0
+  }
+ },
+ "acl": {
+  "chunks_checked": 2720,
+  "forbidden_chunks_returned": 0,
+  "leakage_rate": 0.0
+ },
+ "extraction": {
+  "documents": 2659,
+  "parsed_by_rules": 2651,
+  "parse_rate": 0.9969913501316284,
+  "line_items_sum_to_total": 1.0,
+  "invoice_equals_shipping_total": 1.0,
+  "claude_extraction_field_accuracy": {
+   "order_id": 1.0,
+   "order_date": 1.0,
+   "total": 1.0,
+   "items": 1.0
+  },
+  "claude_extraction_sample": 10
+ },
+ "multimodal_charts": {
+  "per_dashboard": {
+   "dashboard_2017-01": {
+    "method": "claude-vision",
+    "value_recall": 1.0,
+    "pair_accuracy": 1.0
+   },
+   "dashboard_2017-02": {
+    "method": "claude-vision",
+    "value_recall": 1.0,
+    "pair_accuracy": 1.0
+   },
+   "dashboard_2017-03": {
+    "method": "claude-vision",
+    "value_recall": 1.0,
+    "pair_accuracy": 1.0
+   },
+   "dashboard_2017-04": {
+    "method": "claude-vision",
+    "value_recall": 1.0,
+    "pair_accuracy": 1.0
+   },
+   "dashboard_2017-05": {
+    "method": "claude-vision",
+    "value_recall": 1.0,
+    "pair_accuracy": 1.0
+   },
+   "dashboard_2017-06": {
+    "method": "claude-vision",
+    "value_recall": 1.0,
+    "pair_accuracy": 1.0
+   }
+  },
+  "value_recall": 1.0,
+  "pair_accuracy": 1.0,
+  "method": "claude-vision"
+ }
+}

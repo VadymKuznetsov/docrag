@@ -1,0 +1,80 @@
+{
+ "dashboard_2017-01": {
+  "month": "2017-01",
+  "revenue_by_category": {
+   "Beverages": 24224,
+   "Dairy Products": 9872,
+   "Confections": 9582,
+   "Meat/Poultry": 7776,
+   "Condiments": 5699,
+   "Grains/Cereals": 4570,
+   "Produce": 2895,
+   "Seafood": 2074
+  }
+ },
+ "dashboard_2017-02": {
+  "month": "2017-02",
+  "revenue_by_category": {
+   "Meat/Poultry": 8443,
+   "Confections": 7414,
+   "Condiments": 6618,
+   "Dairy Products": 5616,
+   "Grains/Cereals": 5043,
+   "Beverages": 3090,
+   "Produce": 2699,
+   "Seafood": 2284
+  }
+ },
+ "dashboard_2017-03": {
+  "month": "2017-03",
+  "revenue_by_category": {
+   "Beverages": 11027,
+   "Dairy Products": 9844,
+   "Produce": 3677,
+   "Seafood": 3579,
+   "Grains/Cereals": 3350,
+   "Confections": 3325,
+   "Meat/Poultry": 3272,
+   "Condiments": 1906
+  }
+ },
+ "dashboard_2017-04": {
+  "month": "2017-04",
+  "revenue_by_category": {
+   "Confections": 11715,
+   "Beverages": 7378,
+   "Meat/Poultry": 6846,
+   "Dairy Products": 6647,
+   "Grains/Cereals": 6556,
+   "Produce": 6137,
+   "Condiments": 5903,
+   "Seafood": 4518
+  }
+ },
+ "dashboard_2017-05": {
+  "month": "2017-05",
+  "revenue_by_category": {
+   "Beverages": 15654,
+   "Dairy Products": 11492,
+   "Confections": 7998,
+   "Seafood": 6371,
+   "Condiments": 5729,
+   "Meat/Poultry": 3548,
+   "Produce": 3481,
+   "Grains/Cereals": 2552
+  }
+ },
+ "dashboard_2017-06": {
+  "month": "2017-06",
+  "revenue_by_category": {
+   "Dairy Products": 9508,
+   "Grains/Cereals": 6882,
+   "Produce": 6231,
+   "Meat/Poultry": 5006,
+   "Beverages": 3602,
+   "Seafood": 3477,
+   "Confections": 2494,
+   "Condiments": 1887
+  }
+ }
+}

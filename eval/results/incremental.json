@@ -1,0 +1,39 @@
+{
+ "initial_sync": {
+  "added": 40,
+  "updated": 0,
+  "deleted": 0,
+  "unchanged": 0,
+  "chunks_embedded": 40,
+  "chunks_deleted": 0,
+  "seconds": 0.94
+ },
+ "initial_chunks": 40,
+ "incremental_sync": {
+  "added": 5,
+  "updated": 1,
+  "deleted": 2,
+  "unchanged": 37,
+  "chunks_embedded": 6,
+  "chunks_deleted": 3,
+  "seconds": 0.15
+ },
+ "final_chunks": 43,
+ "checks": {
+  "edited_doc_shows_new_total": true,
+  "edited_doc_old_total_gone": true,
+  "deleted_docs_not_in_index": true,
+  "new_docs_in_index": true,
+  "no_duplicate_chunks": true
+ },
+ "full_rebuild": {
+  "added": 43,
+  "updated": 0,
+  "deleted": 0,
+  "unchanged": 0,
+  "chunks_embedded": 43,
+  "chunks_deleted": 0,
+  "seconds": 0.98
+ },
+ "embedding_savings": 0.8604651162790697
+}

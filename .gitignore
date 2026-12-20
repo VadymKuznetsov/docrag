@@ -1,0 +1,11 @@
+store/
+data/raw/*
+!data/raw/dashboards/
+__pycache__/
+.venv/
+chart.html
+.DS_Store
+.idea/
+.env
+.claude/
+.agents/
