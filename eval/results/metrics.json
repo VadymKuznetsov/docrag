@@ -1,6 +1,7 @@
 {
  "llm_mode": "claude+offline",
  "model": "claude-opus-5-5",
+ "judge_model": "claude-opus-5-5",
  "eval_items": 34,
  "k": 5,
  "retrieval": {
