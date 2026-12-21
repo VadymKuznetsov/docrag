@@ -280,6 +280,7 @@ def main() -> None:
     metrics = {
         "llm_mode": "claude+offline" if use_llm else "offline",
         "model": config.MODEL if use_llm else None,
+        "judge_model": config.JUDGE_MODEL if use_llm else None,
         "eval_items": len(items), "k": K,
         "retrieval": ret_summary.round(4).to_dict(orient="index"),
         "generation": {k: {kk: (None if pd.isna(vv) else round(float(vv), 4)) for kk, vv in v.items()}
@@ -291,7 +292,7 @@ def main() -> None:
 
     report = [
         "# DocRAG evaluation report", "",
-        f"Mode: **{metrics['llm_mode']}**" + (f" (model `{config.MODEL}`)" if use_llm else
+        f"Mode: **{metrics['llm_mode']}**" + (f" (model `{config.MODEL}`, judge `{config.JUDGE_MODEL}`)" if use_llm else
                                                " (no Claude credentials: generation uses the extractive baseline, "
                                                "images use OCR, the LLM judge is skipped)"),
         f"Eval set: {len(items)} questions in {len(set(i['category'] for i in items))} categories, k={K}.", "",
