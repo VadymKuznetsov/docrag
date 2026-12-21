@@ -48,7 +48,7 @@ def main(paths: list[str]) -> None:
         if "claude" in r["generation"]:
             name = f"{r['model']}" + (f" (judge {r['judge_model']})" if r.get("judge_model") else "")
             cols.append((name, {**r["generation"]["claude"], **_extra(r, "claude")}))
-    keys = [k for k, _ in ROWS] + ["chart value recall", "chart category-value accuracy", "claude extraction (items)"]
+    keys = [k for k, _ in ROWS] + ["chart value recall", "chart category-value accuracy", "claude extraction accuracy (line items)"]
     print("| metric | " + " | ".join(c for c, _ in cols) + " |")
     print("|---|" + "---|" * len(cols))
     for k in keys:
@@ -66,7 +66,7 @@ def _extra(run: dict, which: str) -> dict:
     return {
         "chart value recall": mm.get("value_recall") if (llm_run == ("claude" in mm.get("method", ""))) else None,
         "chart category-value accuracy": mm.get("pair_accuracy") if (llm_run == ("claude" in mm.get("method", ""))) else None,
-        "claude extraction (items)": ext.get("items") if llm_run else None,
+        "claude extraction accuracy (line items)": ext.get("items") if llm_run else None,
     }
 
 
