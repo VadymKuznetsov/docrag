@@ -224,7 +224,7 @@ Gold answers and gold relevant documents come from the parsed records (random se
 
 * **Run 1, offline:** no LLM. Extractive answers, OCR for images, no judge. Cost $0.
 * **Run 2, Claude Opus 5.5:** `claude-opus-5-5` for answers, vision, extraction and the judge. Run locally on 2026-12-20 for about **$0.71**. Runs 1 and 2 come from the same `run_eval.py` call, so they share one folder: [`eval/results/report.md`](eval/results/report.md), `metrics.json`, `answers_offline.csv` and `answers_claude.csv`.
-* **Run 3, Opus 5.5 judged by Sonnet 5.5:** the same generator as run 2 (`claude-opus-5-5` for answers, vision and extraction), but `claude-sonnet-5-5` is the judge, so Opus doesn't grade its own answers. Run locally on 2026-12-21 (option C in section 10). Report: [`eval/results/run_opus_judged_by_sonnet/report.md`](eval/results/run_opus_judged_by_sonnet/report.md).
+* **Run 3, Opus 5.5 judged by Sonnet 5.5:** the same generator as run 2 (`claude-opus-5-5` for answers, vision and extraction), but `claude-sonnet-5-5` is the judge, so Opus doesn't grade its own answers. Run locally on 2026-12-21 for about **$0.49** (option C in section 10). Report: [`eval/results/run_opus_judged_by_sonnet/report.md`](eval/results/run_opus_judged_by_sonnet/report.md).
 
 ### 7.1 Answer quality and safety
 
@@ -239,7 +239,7 @@ Gold answers and gold relevant documents come from the parsed records (random se
 | Groundedness score, 1 to 5 (judge) | n/a | 5.00 (Opus) | 5.00 (Sonnet) |
 | ACL leakage | 0 / 2,720 | 0 / 2,720 | 0 / 2,720 |
 | Mean latency per answer | 0.02 s | 1.21 s | 1.19 s |
-| Cost of the full eval run | $0 | ~$0.71 | not recorded |
+| Cost of the full eval run | $0 | ~$0.71 | ~$0.49 |
 
 ### 7.2 Correctness by category (for refusal categories, correct = declined)
 
