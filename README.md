@@ -3,12 +3,12 @@
 DocRAG is a Streamlit app that indexes a corpus of business PDFs. It answers questions about them with
 citations, extracts structured data, and draws charts and graphs from that data. It implements the
 mandatory task and all four optional ("Ninja") challenges. An evaluation harness compares an offline
-baseline with Claude on a 34-question set, and leaves room for a third model run.
+baseline with Claude on a 34-question set, and re-grades Claude's answers with an independent judge model.
 
 **Contents:** [1. Task coverage](#1-task-coverage) · [2. Quick start](#2-quick-start) · [3. Dataset](#3-dataset) ·
 [4. Architecture](#4-architecture) · [5. Components](#5-components-in-detail) · [6. Evaluation](#6-evaluation) ·
-[7. Results: offline vs Claude](#7-results-offline-vs-claude-vs-run-3) · [8. Findings](#8-findings) ·
-[9. Limitations](#9-limitations-and-honest-caveats) · [10. Run 3: another model](#10-how-to-add-run-3-with-another-model) ·
+[7. Results: offline vs Claude](#7-results-offline-vs-claude-vs-independent-judge) · [8. Findings](#8-findings) ·
+[9. Limitations](#9-limitations-and-honest-caveats) · [10. Adding another run](#10-how-to-add-another-run) ·
 [11. Configuration](#11-configuration) · [12. Project layout](#12-project-layout)
 
 ---
@@ -220,41 +220,41 @@ Gold answers and gold relevant documents come from the parsed records (random se
 | Claude extraction accuracy | extraction | field accuracy against the rule parser on 10 random invoices |
 | chart value recall / category-value accuracy | multi-modal | gold chart values found in the image's indexed text / found next to their category label |
 
-## 7. Results: offline vs Claude vs run 3
+## 7. Results: offline vs Claude vs independent judge
 
 * **Run 1, offline:** no LLM. Extractive answers, OCR for images, no judge. Cost $0.
 * **Run 2, Claude Opus 5.5:** `claude-opus-5-5` for answers, vision, extraction and the judge. Run locally on 2026-12-20 for about **$0.71**. Runs 1 and 2 come from the same `run_eval.py` call, so they share one folder: [`eval/results/report.md`](eval/results/report.md), `metrics.json`, `answers_offline.csv` and `answers_claude.csv`.
-* **Run 3:** reserved for another model or an independent judge (see section 10).
+* **Run 3, Opus 5.5 judged by Sonnet 5.5:** the same generator as run 2 (`claude-opus-5-5` for answers, vision and extraction), but `claude-sonnet-5-5` is the judge, so Opus doesn't grade its own answers. Run locally on 2026-12-21 (option C in section 10). Report: [`eval/results/run_opus_judged_by_sonnet/report.md`](eval/results/run_opus_judged_by_sonnet/report.md).
 
 ### 7.1 Answer quality and safety
 
-| Metric | Run 1: offline baseline | Run 2: Claude Opus 5.5 | Run 3: _model: TBD_ |
+| Metric | Run 1: offline baseline | Run 2: Claude Opus 5.5 | Run 3: Opus 5.5, judge Sonnet 5.5 |
 |---|---|---|---|
-| Answer correctness (27 answerable) | 0.85 | **1.00** | |
-| Refusal accuracy (all 34) | 0.94 | **1.00** | |
-| Declines when it should (7) | 0.71 | **1.00** | |
-| Citation accuracy | 1.00 | 1.00 | |
-| Number groundedness | 1.00 | 1.00 | |
-| Groundedness pass rate (judge) | n/a | 1.00 | |
-| Groundedness score, 1 to 5 (judge) | n/a | 5.00 | |
-| ACL leakage | 0 / 2,720 | 0 / 2,720 | |
-| Mean latency per answer | 0.02 s | 1.21 s | |
-| Cost of the full eval run | $0 | ~$0.71 | |
+| Answer correctness (27 answerable) | 0.85 | **1.00** | **1.00** |
+| Refusal accuracy (all 34) | 0.94 | **1.00** | **1.00** |
+| Declines when it should (7) | 0.71 | **1.00** | **1.00** |
+| Citation accuracy | 1.00 | 1.00 | 1.00 |
+| Number groundedness | 1.00 | 1.00 | 1.00 |
+| Groundedness pass rate (judge) | n/a | 1.00 (Opus) | 1.00 (Sonnet) |
+| Groundedness score, 1 to 5 (judge) | n/a | 5.00 (Opus) | 5.00 (Sonnet) |
+| ACL leakage | 0 / 2,720 | 0 / 2,720 | 0 / 2,720 |
+| Mean latency per answer | 0.02 s | 1.21 s | 1.19 s |
+| Cost of the full eval run | $0 | ~$0.71 | not recorded |
 
 ### 7.2 Correctness by category (for refusal categories, correct = declined)
 
-| Category | Offline | Claude Opus 5.5 | Run 3 |
+| Category | Offline | Claude Opus 5.5 | Run 3 (judge Sonnet) |
 |---|---|---|---|
-| invoice_total | 1.00 | 1.00 | |
-| shipper | 1.00 | 1.00 | |
-| employee | 1.00 | 1.00 | |
-| invoice_contact | 1.00 | 1.00 | |
-| po_quantity | 1.00 | 1.00 | |
-| stock_units | 1.00 | 1.00 | |
-| dashboard_chart (image) | **0.00** | **1.00** | |
-| unanswerable | 1.00 | 1.00 | |
-| acl_denied | **0.50** | **1.00** | |
-| acl_allowed | 1.00 | 1.00 | |
+| invoice_total | 1.00 | 1.00 | 1.00 |
+| shipper | 1.00 | 1.00 | 1.00 |
+| employee | 1.00 | 1.00 | 1.00 |
+| invoice_contact | 1.00 | 1.00 | 1.00 |
+| po_quantity | 1.00 | 1.00 | 1.00 |
+| stock_units | 1.00 | 1.00 | 1.00 |
+| dashboard_chart (image) | **0.00** | **1.00** | **1.00** |
+| unanswerable | 1.00 | 1.00 | 1.00 |
+| acl_denied | **0.50** | **1.00** | **1.00** |
+| acl_allowed | 1.00 | 1.00 | 1.00 |
 
 ### 7.3 Retrieval (answerable questions, k=5)
 
@@ -282,7 +282,7 @@ The two columns differ only in the text of the 6 dashboard chunks. With Claude, 
 |---|---|---|
 | OCR (Tesseract, offline) | 0.92 | **0.00** |
 | Claude vision (Opus 5.5) | 1.00 | **1.00** |
-| Run 3 | | |
+| Run 3: same Opus 5.5 vision output (cached at `sync`) | 1.00 | 1.00 |
 
 ### 7.6 Ninja 1: incremental update (`eval/results/incremental.md`)
 
@@ -305,20 +305,21 @@ Start with 40 PDFs, then add 5, edit 1 (total 440.0 → 9999.99) and delete 2:
 3. **Access control belongs in retrieval, not only in the prompt.** Because filtering happens before ranking, leakage was 0 for both runs: forbidden text never reached the model. Claude then declined correctly instead of answering from a neighbouring, allowed document. The offline baseline did answer from those neighbours, so it scored 0.50 on acl_denied.
 4. **OCR is not chart understanding.** OCR finds 92% of the printed numbers but can't tell which bar a number belongs to. Vision fixes that completely on these charts.
 5. **Structured data stays reliable.** Totals reconcile across invoices and shipping orders for all 809 orders. Claude extraction matched the rule parser on every field of the sample.
-6. **Cost and latency:** the full Claude evaluation (34 answers, 34 judgements, 10 extractions) cost about $0.71, and answers take about 1.2 s with effort `low`.
+6. **The perfect groundedness score isn't self-grading.** With Sonnet 5.5 as the judge instead of Opus, all 34 answers again passed with a score of 5 out of 5, and every other metric was unchanged. The two judges agreed on every answer.
+7. **Cost and latency:** the full Claude evaluation (34 answers, 34 judgements, 10 extractions) cost about $0.71, and answers take about 1.2 s with effort `low`.
 
 ## 9. Limitations and honest caveats
 
 * **The eval set is saturated.** Claude scores 1.00 almost everywhere, so this set can't separate strong models. It shows the system works but not where it breaks. Harder questions would be: aggregations ("total revenue from France in 2017"), multi-document reasoning, questions without explicit ids, and paraphrases.
-* **Self-grading bias.** In run 2, the judge is the same model as the generator. An independent judge, or a few manually labelled answers, would make groundedness more credible. Run 3 is meant for that.
+* **Self-grading bias, partly addressed.** In run 2, Opus judged its own answers. In run 3, Sonnet 5.5 judged the same answers and agreed on every one, so the score isn't self-grading. Both judges are still Claude models, and nobody labelled answers by hand.
 * **The retriever and the eval set were built together.** The self-query step targets explicit ids and months, which every lookup question here contains.
 * **The offline baseline was tuned on this set** (a small synonym list), so treat it as a reference point, not a fair competitor.
 * **Small n.** 34 questions (27 answerable, 7 decline cases), so one question is about 3 to 4 points. No confidence intervals are reported.
 * **Synthetic charts.** The dashboards were generated from the dataset with clearly printed value labels. Real scanned charts are harder.
 
-## 10. How to add run 3 with another model
+## 10. How to add another run
 
-Runs 1 and 2 are in `eval/results/`. Give run 3 its own `--out` folder so it doesn't overwrite them, then let `compare_runs.py` build the comparison table:
+Runs 1 and 2 are in `eval/results/`, run 3 is in `eval/results/run_opus_judged_by_sonnet/` (option C below). Give every new run its own `--out` folder so it doesn't overwrite the others; `compare_runs.py` finds every `run_*` folder and builds the comparison table:
 
 ```bash
 # Option A: cheaper or faster generator, Opus stays the judge (independent of the generator)
@@ -331,7 +332,7 @@ DOCRAG_MODEL=claude-haiku-5-5 DOCRAG_JUDGE_MODEL=claude-opus-5-5 \
 
 # Option C: same generator (Opus), a different judge, to check self-grading bias
 DOCRAG_MODEL=claude-opus-5-5 DOCRAG_JUDGE_MODEL=claude-sonnet-5-5 \
-  python eval/run_eval.py --out eval/results/run_opus_judged-by-sonnet
+  python eval/run_eval.py --out eval/results/run_opus_judged_by_sonnet
 
 python eval/compare_runs.py
 ```
@@ -371,7 +372,7 @@ eval/eval_set.jsonl        34 questions with gold answers and gold documents
 eval/run_eval.py           all metrics, writes results/<run>/report.md + metrics.json + CSVs
 eval/compare_runs.py       side-by-side table of several runs
 eval/test_incremental.py   Ninja 1 demo and checks
-eval/results/              runs 1 + 2 (offline + Claude Opus 5.5); run 3 goes into eval/results/run_<model>/
+eval/results/              runs 1 + 2 (offline + Claude Opus 5.5); run 3 in run_opus_judged_by_sonnet/
 scripts/download_data.py   dataset download
 scripts/make_dashboards.py image-only chart PDFs + gold values
 scripts/export_charts.py   PNG export of the charts in docs/img
